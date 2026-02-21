@@ -1,0 +1,14 @@
+
+services:
+  api:
+    build: ./backend
+    env_file: backend/.env
+    ports: ["8095:8095"]
+    volumes:
+      - ./backend/data:/app/data
+  web:
+    build: ./frontend
+    environment:
+      - VITE_API_BASE=http://localhost:8095
+    ports: ["5178:5178"]
+    depends_on: [api]

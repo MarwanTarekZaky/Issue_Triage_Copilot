@@ -1,0 +1,13 @@
+
+name: Nightly Triage
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger triage run
+        run: |
+          curl -sS -X POST ${{ secrets.TRIAGE_ENDPOINT }}/api/triage/run -H "Authorization: Bearer ${{ secrets.TRIAGE_KEY }}" -d ''
